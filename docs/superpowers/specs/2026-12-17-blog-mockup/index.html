@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2remind (디자인 미리보기)</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --text: #1d1f23; --muted: #6b7079;
+    --line: #e3e5e9; --accent: #2f6fde; --accent-soft: #e8f0fd;
+    --radius: 20px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
+    --col: 240px;            /* 상자 너비: 왼쪽 열과 같음 */
+    --brand-h: 104px; --links-h: 72px; --gap: 20px;
+    --card-h: calc(var(--brand-h) + var(--gap) + var(--links-h));  /* 왼쪽 상자 두 개를 합친 높이 */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --card: #1f2226; --text: #eceef1; --muted: #9aa0a8;
+            --line: #2d3136; --accent: #6b9bf0; --accent-soft: #23314a;
+            --shadow: 0 1px 2px rgba(0,0,0,.3); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+         line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1328px; margin: 0 auto; padding: 40px 24px 64px; }
+  .note { font-size: 12px; color: var(--muted); text-align: center; padding: 8px; border-bottom: 1px solid var(--line); }
+
+  .layout { display: grid; grid-template-columns: var(--col) 1fr; gap: var(--gap); align-items: start; }
+  .side { display: grid; gap: var(--gap); position: sticky; top: 24px; }
+  .box { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  .brand { height: var(--brand-h); padding: 0 24px; display: flex; align-items: center;
+           font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+  .links { height: var(--links-h); padding: 0 16px; display: flex; align-items: center; gap: 8px; }
+  .links a { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .links a:hover { background: var(--accent-soft); color: var(--accent); }
+  .links svg { width: 24px; height: 24px; fill: currentColor; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, var(--col)); gap: var(--gap); }
+  .card { height: var(--card-h); padding: 24px 20px; display: flex; flex-direction: column;
+          align-items: flex-start; justify-content: center; gap: 14px; text-align: left;
+          transition: transform .15s, box-shadow .15s; }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.10); outline: none; }
+  .card:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+  .icon { width: 44px; height: 44px; border-radius: 12px; display: block; }
+  .card .icon { width: 64px; height: 64px; border-radius: 16px; }
+  .icon.blog { background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .card h3 { margin: 0; font-size: 16px; line-height: 1.4; word-break: keep-all; overflow-wrap: break-word; }
+  .card h3 span { white-space: nowrap; display: inline-block; }  /* 이 단위 안에서는 줄을 바꾸지 않음 */
+  .page h1 { word-break: keep-all; }
+
+  /* 상세 페이지 */
+  .page { padding: 36px 40px 40px; }
+  .back { font-size: 14px; color: var(--muted); display: inline-block; margin-bottom: 16px; }
+  .back:hover { color: var(--text); }
+  .page-head { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .page-head .icon { width: 56px; height: 56px; border-radius: 14px; }
+  .page h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; line-height: 1.3; }
+  .page .lead { font-size: 16px; color: var(--muted); margin: 8px 0 24px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .btn:hover { filter: brightness(1.08); }
+  .shot { display: block; max-width: 100%; border-radius: 14px; border: 1px solid var(--line); margin: 28px 0; }
+  .page h2 { font-size: 18px; margin: 28px 0 8px; }
+  .page ol { padding-left: 20px; margin: 0; }
+  .page li { margin: 4px 0; }
+  .disclaim { margin-top: 28px; font-size: 13px; color: var(--muted); padding: 14px 16px; background: var(--bg); border-radius: 12px; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+
+  .view { display: none; } .view.on { display: block; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 40px; }
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { height: auto; min-height: 170px; padding: 16px; }
+    .page { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="note">디자인 미리보기 (실제 블로그 아님 · 상자를 눌러 페이지 이동을 확인해 보세요)</div>
+<div class="wrap">
+  <div class="layout">
+    <aside class="side">
+      <a class="box brand" href="#home">2remind</a>
+      <nav class="box links" aria-label="링크">
+        <a href="https://github.com/2remind" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="view on" id="v-home">
+        <div class="grid">
+          <a class="box card" href="#pa">
+            <img class="icon" src="img/pa-icon.png" alt="">
+            <h3><span>지방공무원</span> <span>인사발령 도우미</span></h3>
+          </a>
+          <a class="box card" href="#helper">
+            <img class="icon" src="img/helper-icon.png" alt="">
+            <h3><span>K-에듀파인</span> <span>과제카드·수신처 도우미</span></h3>
+          </a>
+          <a class="box card" href="#notifier">
+            <img class="icon" src="img/notifier-icon.png" alt="">
+            <h3><span>K-에듀파인</span> <span>문서 수신 알리미</span></h3>
+          </a>
+          <a class="box card" href="#blog">
+            <span class="icon blog">✎</span>
+            <h3>글</h3>
+          </a>
+        </div>
+      </section>
+
+      <section class="view" id="v-pa">
+        <article class="box page">
+          <a class="back" href="#home">← 처음으로</a>
+          <div class="page-head"><img class="icon" src="img/pa-icon.png" alt=""><h1>충북교육청 지방공무원 인사발령 도우미</h1></div>
+          <p class="lead">인사발령서(한글 파일)에서 선택한 지역의 전입·전출을 직급·직렬별로 자동 분류·정렬하여 엑셀로 만들어 주는 Windows 프로그램입니다.</p>
+          <a class="btn" href="https://apps.microsoft.com/detail/9PCGT3VPXF5J" target="_blank" rel="noopener">Microsoft Store에서 받기</a>
+          <img class="shot" src="img/pa.png" alt="실행 화면">
+          <h2>간단 사용법</h2>
+          <ol>
+            <li>인사발령서(.hwp, .hwpx)를 창 위로 끌어다 놓거나 <b>인사발령서 선택</b>을 누릅니다.</li>
+            <li>오른쪽에서 <b>지역</b>을 고릅니다.</li>
+            <li><b>정리 시작</b>을 누르면 결과 엑셀 파일이 열립니다.</li>
+          </ol>
+          <p class="disclaim">개인이 만든 비공식 프로그램입니다.</p>
+        </article>
+      </section>
+
+      <section class="view" id="v-helper">
+        <article class="box page">
+          <a class="back" href="#home">← 처음으로</a>
+          <div class="page-head"><img class="icon" src="img/helper-icon.png" alt=""><h1>K-에듀파인 과제카드·수신처 도우미</h1></div>
+          <p class="lead">K-에듀파인에서 수신 문서를 접수할 때 알맞은 과제카드를 추천하고, 수신자 지정 창에 기관 이름 목록을 한꺼번에 추가해 주는 Windows 프로그램입니다.</p>
+          <a class="btn" href="https://apps.microsoft.com/detail/9NTJG99ZLRJV" target="_blank" rel="noopener">Microsoft Store에서 받기</a>
+          <img class="shot" src="img/helper.png" alt="실행 화면">
+          <p class="disclaim">개인이 만든 비공식 프로그램이며 교육청·K-에듀파인 운영 기관과 관련이 없습니다.</p>
+        </article>
+      </section>
+
+      <section class="view" id="v-notifier">
+        <article class="box page">
+          <a class="back" href="#home">← 처음으로</a>
+          <div class="page-head"><img class="icon" src="img/notifier-icon.png" alt=""><h1>K-에듀파인 문서 수신 알리미</h1></div>
+          <p class="lead">K-에듀파인에 로그인해 둔 상태에서 문서함에 새 문서가 도착하면 Windows 알림으로 알려 주는 Chrome·Edge 확장 프로그램입니다.</p>
+          <a class="btn" href="https://chromewebstore.google.com/detail/ehehaianednonehbmbjhnjgjjlcipjbh" target="_blank" rel="noopener">Chrome 웹 스토어에서 받기</a>
+          <img class="shot" src="img/notifier.png" alt="팝업 화면">
+          <p class="disclaim">개인이 만든 비공식 프로그램입니다.</p>
+        </article>
+      </section>
+
+      <section class="view" id="v-blog">
+        <article class="box page">
+          <a class="back" href="#home">← 처음으로</a>
+          <h1>글</h1>
+          <p class="empty">아직 글이 없습니다.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+  function show() {
+    var id = (location.hash || '#home').slice(1);
+    var el = document.getElementById('v-' + id) || document.getElementById('v-home');
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v === el); });
+    window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>
