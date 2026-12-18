@@ -10,8 +10,11 @@
 |------|-------------|
 | `_config.yml` | 사이트 설정, `programs` 컬렉션(주소 `/programs/<이름>/`), 게시 제외 목록 |
 | `index.html` | 첫 화면(프로그램 상자를 `order` 순으로 나열) |
-| `_layouts/default.html` | 공통 틀(왼쪽 `2remind`·링크 상자) |
-| `_layouts/program.html` | 프로그램 페이지 |
+| `_layouts/default.html` | 첫 화면 틀(왼쪽 `2remind`·링크 상자). `2remind` 상자는 `/profile/`로 이동 |
+| `_layouts/bare.html` | 사이드바 없는 전체 폭 틀(프로그램·프로필 페이지) |
+| `_layouts/program.html` | 프로그램 페이지(`bare` 사용) |
+| `profile.html` | 프로필 페이지(`/profile/`) |
+| `assets/profile.jpg` | 프로필 사진(GitHub 프로필 사진, 320px) |
 | `_data/links.yml` | 링크 아이콘 목록 |
 | `_includes/icons/<이름>.svg` | 링크 아이콘 SVG |
 | `_programs/<영문이름>.md` | 파일 하나 = 상자 하나(앞머리는 `README.md` 참고) |
