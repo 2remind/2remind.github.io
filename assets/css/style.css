@@ -43,7 +43,8 @@ a { color: inherit; text-decoration: none; }
 
 /* 프로그램 페이지 */
 .page { padding: 36px 40px 40px; }
-.back { font-size: 14px; color: var(--muted); display: inline-block; margin-bottom: 16px; }
+.topbar { margin-bottom: 20px; }
+.back { font-size: 15px; color: var(--muted); display: inline-block; padding: 6px 0; }
 .back:hover { color: var(--text); }
 .page-head { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
 .page-head .icon { width: 56px; height: 56px; border-radius: 14px; }
