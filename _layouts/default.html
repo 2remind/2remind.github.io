@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != '/' %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<div class="wrap">
+  <div class="layout">
+    <aside class="side">
+      <a class="box brand" href="{{ '/' | relative_url }}">2remind</a>
+      <nav class="box links" aria-label="링크">
+        {% for link in site.data.links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener" title="{{ link.name }}" aria-label="{{ link.name }}">
+          {% capture icon_file %}icons/{{ link.icon }}.svg{% endcapture %}{% include {{ icon_file }} %}
+        </a>
+        {% endfor %}
+      </nav>
+    </aside>
+    <main>
+      {{ content }}
+    </main>
+  </div>
+</div>
+</body>
+</html>

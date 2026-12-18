@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="box page">
+  <a class="back" href="{{ '/' | relative_url }}">← 처음으로</a>
+  <div class="page-head">
+    <img class="icon" src="{{ page.icon | relative_url }}" alt="">
+    <h1>{{ page.title }}</h1>
+  </div>
+  <p class="lead">{{ page.summary }}</p>
+  {% if page.store_url %}<a class="btn" href="{{ page.store_url }}" target="_blank" rel="noopener">{{ page.store_name }}에서 받기</a>{% endif %}
+  {% if page.release_url %}<a class="btn alt" href="{{ page.release_url }}" target="_blank" rel="noopener">GitHub 릴리즈</a>{% endif %}
+  {% if page.source_url %}<a class="btn alt" href="{{ page.source_url }}" target="_blank" rel="noopener">소스 코드</a>{% endif %}
+  {% if page.screenshot %}<img class="shot" src="{{ page.screenshot | relative_url }}" alt="실행 화면">{% endif %}
+  {{ content }}
+</article>

@@ -1,0 +1,13 @@
+---
+layout: default
+title: 2remind
+---
+<div class="grid">
+  {% assign programs = site.programs | sort: 'order' %}
+  {% for p in programs %}
+  <a class="box card" href="{{ p.url | relative_url }}">
+    <img class="icon" src="{{ p.icon | relative_url }}" alt="">
+    <h3>{% if p.card_title %}{% for t in p.card_title %}<span>{{ t }}</span> {% endfor %}{% else %}{{ p.title }}{% endif %}</h3>
+  </a>
+  {% endfor %}
+</div>

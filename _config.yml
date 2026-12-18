@@ -1,0 +1,25 @@
+title: 2remind
+description: 개인이 만든 프로그램 모음
+lang: ko
+url: https://2remind.github.io
+
+collections:
+  programs:
+    output: true
+    permalink: /programs/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: programs
+    values:
+      layout: program
+
+exclude:
+  - docs
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _site
+  - vendor

@@ -1,0 +1,3 @@
+- name: GitHub
+  url: https://github.com/2remind
+  icon: github        # _includes/icons/github.svg
