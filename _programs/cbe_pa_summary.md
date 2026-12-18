@@ -3,7 +3,6 @@ title: 충북교육청 지방공무원 인사발령 도우미
 card_title: [지방공무원, 인사발령 도우미]
 order: 1
 icon: /assets/programs/cbe_pa_summary/icon.png
-summary: 인사발령서(한글 파일)에서 선택한 지역의 전입·전출을 직급·직렬별로 자동 분류·정렬하여 엑셀로 만들어 주는 Windows 프로그램입니다.
 store_name: Microsoft Store
 store_url: https://apps.microsoft.com/detail/9PCGT3VPXF5J
 screenshot: /assets/programs/cbe_pa_summary/screenshot.png
