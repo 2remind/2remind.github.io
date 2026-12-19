@@ -67,8 +67,10 @@ shutil.copytree(root / 'assets', out / 'assets')
 
 programs = []
 for f in sorted((root / '_programs').glob('*.md')):
-    meta, body = front(f.read_text(encoding='utf-8')); meta['slug'] = f.stem
-    meta['url'] = f'/programs/{f.stem}/'; programs.append((meta, body))
+    meta, body = front(f.read_text(encoding='utf-8'))
+    # Jekyll의 :name처럼 글자·숫자가 아닌 것(밑줄 포함)은 하이픈으로 바꾼다
+    meta['slug'] = re.sub(r'[\W_]+', '-', f.stem).strip('-').lower()
+    meta['url'] = f"/programs/{meta['slug']}/"; programs.append((meta, body))
 programs.sort(key=lambda p: int(p[0].get('order', 99)))
 
 cards = ''.join('<a class="box card" href="%s"><img class="icon" src="%s" alt=""><h3>%s</h3></a>' % (
