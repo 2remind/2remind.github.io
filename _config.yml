@@ -17,6 +17,7 @@ defaults:
 
 exclude:
   - docs
+  - tools
   - AGENTS.md
   - README.md
   - Gemfile
