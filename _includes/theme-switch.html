@@ -1,0 +1,21 @@
+<div class="theme-switch" role="group" aria-label="화면 모드">
+  <button type="button" data-theme-set="system">시스템</button>
+  <button type="button" data-theme-set="light">라이트</button>
+  <button type="button" data-theme-set="dark">다크</button>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('[data-theme-set]');
+  function current() { var t = root.dataset.theme; return t === 'light' || t === 'dark' ? t : 'system'; }
+  function mark() { var c = current(); btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === c); }); }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.themeSet;
+      if (v === 'system') { delete root.dataset.theme; } else { root.dataset.theme = v; }
+      try { if (v === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', v); } catch (e) {}
+      mark();
+    });
+  });
+  mark();
+})();
+</script>

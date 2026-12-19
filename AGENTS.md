@@ -15,6 +15,7 @@
 | `_layouts/program.html` | 프로그램 페이지(`bare` 사용) |
 | `profile.html` | 프로필 페이지(`/profile/`) |
 | `assets/profile.jpg` | 프로필 사진(GitHub 프로필 사진, 320px) |
+| `_includes/theme-init.html`, `_includes/theme-switch.html` | 화면 모드(시스템·라이트·다크) 선택. 선택은 브라우저 `localStorage`의 `theme`에 저장되고, 두 틀(`default`·`bare`)이 모두 포함한다 |
 | `_data/links.yml` | 링크 아이콘 목록 |
 | `_includes/icons/<이름>.svg` | 링크 아이콘 SVG |
 | `_programs/<영문이름>.md` | 파일 하나 = 상자 하나(앞머리는 `README.md` 참고) |

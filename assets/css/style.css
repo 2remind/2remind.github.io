@@ -7,16 +7,28 @@
   --card-h: calc(var(--brand-h) + var(--gap) + var(--links-h));
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #15171a; --card: #1f2226; --text: #eceef1; --muted: #9aa0a8;
+  :root:not([data-theme="light"]) { color-scheme: dark;
+          --bg: #15171a; --card: #1f2226; --text: #eceef1; --muted: #9aa0a8;
           --line: #2d3136; --accent: #6b9bf0; --accent-soft: #23314a;
           --shadow: 0 1px 2px rgba(0,0,0,.3); }
 }
+:root[data-theme="dark"] { color-scheme: dark;
+          --bg: #15171a; --card: #1f2226; --text: #eceef1; --muted: #9aa0a8;
+          --line: #2d3136; --accent: #6b9bf0; --accent-soft: #23314a;
+          --shadow: 0 1px 2px rgba(0,0,0,.3); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
        font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
        line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
-.wrap { max-width: 1328px; margin: 0 auto; padding: 40px 24px 64px; }
+.wrap { max-width: 1328px; margin: 0 auto; padding: 40px 24px 64px; position: relative; }
+.theme-switch { position: absolute; top: 8px; right: 24px; display: flex; gap: 2px; padding: 3px;
+                background: var(--card); border-radius: 999px; box-shadow: var(--shadow); }
+.theme-switch button { font: inherit; font-size: 13px; line-height: 1; padding: 7px 12px; border: 0; border-radius: 999px;
+                       background: transparent; color: var(--muted); cursor: pointer; }
+.theme-switch button:hover { color: var(--text); }
+.theme-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-switch button:focus-visible { outline: 2px solid var(--accent); }
 
 .layout { display: grid; grid-template-columns: var(--col) 1fr; gap: var(--gap); align-items: start; }
 .side { display: grid; gap: var(--gap); position: sticky; top: 24px; }
@@ -65,7 +77,8 @@ a { color: inherit; text-decoration: none; }
 .profile .tagline { font-size: 16px; color: var(--muted); margin: 8px 0 0; }
 
 @media (max-width: 640px) {
-  .wrap { padding: 20px 14px 40px; }
+  .wrap { padding: 52px 14px 40px; }
+  .theme-switch { right: 14px; top: 10px; }
   .layout { grid-template-columns: 1fr; }
   .side { position: static; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
