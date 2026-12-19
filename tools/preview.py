@@ -20,13 +20,14 @@ def md(body):
     def flush():  # 이어진 일반 줄은 Jekyll처럼 한 문단으로 묶는다
         if para: out_.append('<p>%s</p>' % '\n'.join(para)); para.clear()
     for l in body.splitlines():
-        if not l.strip() or re.match(r'\d+\. |## |<', l): flush()
+        if not l.strip() or re.match(r'\d+\. |##+ |<', l): flush()
         if re.match(r'\d+\. ', l):
             if not ol: out_.append('<ol>'); ol = True
             out_.append('<li>%s</li>' % re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', l.split('. ', 1)[1]))
             continue
         if ol: out_.append('</ol>'); ol = False
         if l.startswith('## '): out_.append('<h2>%s</h2>' % l[3:])
+        elif l.startswith('### '): out_.append('<h3>%s</h3>' % l[4:])
         elif l.startswith('<'): out_.append(l)
         elif l.strip(): para.append(l)
     flush()
