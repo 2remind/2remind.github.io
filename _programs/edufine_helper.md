@@ -1,6 +1,6 @@
 ---
-title: K-에듀파인 과제카드·수신처 도우미
-card_title: [K-에듀파인, 과제카드·수신처 도우미]
+title: 케듀파인 과제카드·수신처 도우미
+card_title: [케듀파인, 과제카드·수신처 도우미]
 order: 2
 icon: /assets/programs/edufine_helper/icon.png
 store_name: Microsoft Store
